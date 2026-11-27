@@ -23,7 +23,7 @@ The full narratives (2026-10-30 to 2026-11-05) are in the private log `~/.local/
 - Verify delivery under the real permission modes → 2026-11-02, Claude Code: six messages held for a click.
 - Re-prove the sandbox after a mode change → 2026-11-02: a blocked call succeeded.
 - One scheduled wake; completion, due time and delivery apart → 2026-11-02: a timer kept a finished run open.
-- Fixed-clock checks as timers → 2026-11-02: a capture step was missed.
+- Fixed-clock checks as timers → 2026-11-02: a capture step was missed; 2026-11-22: no wake was set after 02:25 and the 07:00 morning report was missed.
 - Unknown usage is not healthy → 2026-10-30: the dashboard stayed stale all run.
 - One heavy test job at a time; start stress tests small → 2026-10-30: load passed the limit twice.
 - Others' load is not yours to kill → 2026-10-30: load 24 from another project.
@@ -41,6 +41,7 @@ The full narratives (2026-10-30 to 2026-11-05) are in the private log `~/.local/
 - Absolute gate paths; ran-nothing is NOT-RUN → 2026-11-01: zero tests looked green.
 - Preflight the environment; an environment failure is not a product failure → 2026-11-01: path names differed.
 - Compare plan base with main before dispatch → 2026-11-04: a slice already merged.
+- Worker state folders survive a reboot; caches go at task close → 2026-11-26: a reboot wiped one lead's briefs, logs and worker state kept in its scratchpad; 2026-11-24: old worker folders had grown to about 38 GB.
 - Acceptance gates run the code under test → 2026-11-04: rehearsals ran the pinned release.
 - One primary checkout per ticket (dispatch contract), removed after its PR merged and a check for local changes and unpushed commits ([cleanup](orchestration/cleanup.md)) → 2026-10-30 to 2026-11-02: held up well.
 
@@ -56,6 +57,10 @@ The full narratives (2026-10-30 to 2026-11-05) are in the private log `~/.local/
 ## [orchestration/message-layer.md](orchestration/message-layer.md)
 
 - Reply to the latest sender address → 2026-11-01: the lead restarted under a new address.
+
+## [experimental.md](experimental.md#give-feedback)
+
+- One log line per use, not per status poll → 2026-11-23: 47 wefty log lines in one day, many of them waits and log reads of the same few runs.
 
 ## [ci.md](ci.md)
 

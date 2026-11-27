@@ -168,6 +168,7 @@ Source-mutation proof is a project or task rule. Do not impose it universally.
 Apply these when you dispatch a worker and when its result comes back, attended or unattended:
 
 - Give each worker an explicit output folder in its brief, and check for stray files after it finishes.
+- Keep each worker's state folder (brief, launcher state, logs) in private storage that survives a reboot, such as `~/.local/share/agent-handoff/<project>/<date>/<worker>/`. A session scratchpad or `/tmp` is cleared by a reboot or session cleanup. When the task closes, delete the folder's build caches and keep the final report and metadata.
 - Plan for workers whose sandbox cannot commit: the worker drafts the commit message in a file, and the orchestrator reviews the diff and commits on the host.
 - Pass absolute paths to gate scripts that change directory, and count the test results: a gate that ran nothing is NOT-RUN, not a pass.
 - Before freezing a long check, preflight its environment assumptions (working folder, paths, tools). An environment failure is not a product failure: keep the failed result, and use only an already-authorized fallback.
