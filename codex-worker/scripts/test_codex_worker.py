@@ -297,6 +297,32 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(call['argv'][:6], ['exec', '--add-dir', str(self.state), '--add-dir', str(self.tree), 'resume'])
         self.assertEqual(self.meta()['runs'][1]['model'], 'other-model')
 
+    def test_resume_reuses_recorded_writable_roots(self):
+        extra = self.root / 'extra folder'
+        self.assertEqual(self.start('--writable', str(extra)).returncode, 0)
+        self.assertEqual(self.meta()['writable'], [str(extra.resolve())])
+        result = self.resume('--tag', 'r1')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.calls()[1]['argv'][:6],
+                         ['exec', '--add-dir', str(self.state), '--add-dir', str(extra.resolve()), 'resume'])
+        # An explicit list replaces the recorded one.
+        self.assertEqual(self.resume('--tag', 'r2', '--writable', str(self.tree)).returncode, 0)
+        self.assertEqual(self.calls()[2]['argv'][:6],
+                         ['exec', '--add-dir', str(self.state), '--add-dir', str(self.tree), 'resume'])
+        self.assertEqual(self.meta()['runs'][2]['writable'], [str(self.tree)])
+        # The default stays the start list, not the preceding override.
+        self.assertEqual(self.resume('--tag', 'r3').returncode, 0)
+        self.assertEqual(self.calls()[3]['argv'][:6],
+                         ['exec', '--add-dir', str(self.state), '--add-dir', str(extra.resolve()), 'resume'])
+
+    def test_resume_of_older_meta_without_writable_adds_only_state(self):
+        self.assertEqual(self.start().returncode, 0)
+        meta = self.meta()
+        del meta['writable']
+        (self.state / 'meta.json').write_text(json.dumps(meta))
+        self.assertEqual(self.resume('--tag', 'r1').returncode, 0)
+        self.assertEqual(self.calls()[1]['argv'][:4], ['exec', '--add-dir', str(self.state), 'resume'])
+
     def test_workspace_write_start_can_resume_as_read_only(self):
         self.assertEqual(self.start().returncode, 0)
         result = self.resume('--tag', 'readonly', '--sandbox', 'read-only')

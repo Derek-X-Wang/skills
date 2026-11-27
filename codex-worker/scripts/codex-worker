@@ -92,8 +92,9 @@ def launch(args, directory):
         model, effort = args.model, args.effort
         network = args.network or 'off'
         sandbox = args.sandbox or 'workspace-write'
+        writable = [str(Path(p).expanduser().resolve()) for p in args.writable]
         meta = {'model': model, 'effort': effort, 'worktree': str(worktree),
-                'network': network, 'sandbox': sandbox, 'runs': []}
+                'network': network, 'sandbox': sandbox, 'writable': writable, 'runs': []}
         thread = None
         brief_path = args.brief or directory / 'brief.md'
     else:
@@ -106,6 +107,8 @@ def launch(args, directory):
         model, effort = args.model or meta['model'], args.effort or meta['effort']
         network = args.network or meta['network']
         sandbox = args.sandbox or meta.get('sandbox', 'workspace-write')
+        # Like model and network: a resume override replaces the recorded list.
+        writable = args.writable or meta.get('writable', [])
         brief_path = args.message
     if not worktree.is_dir():
         raise WorkerError('worktree is not a directory: {}'.format(worktree))
@@ -119,7 +122,7 @@ def launch(args, directory):
     config = ['-c', 'model_reasoning_effort=' + effort]
     command = ['codex', 'exec']
     if sandbox == 'workspace-write':
-        for path in added_directories(directory, args.writable):
+        for path in added_directories(directory, writable):
             command += ['--add-dir', path]
         config += ['-c', 'sandbox_workspace_write.network_access=' + str(network == 'on').lower()]
     if args.command == 'resume':
@@ -135,7 +138,7 @@ def launch(args, directory):
             cache.mkdir(exist_ok=True)
             environment[key] = str(cache)
     record = {'tag': args.tag, 'exit_code': None, 'model': model, 'effort': effort,
-              'network': network, 'sandbox': sandbox, 'last': str(last)}
+              'network': network, 'sandbox': sandbox, 'writable': writable, 'last': str(last)}
     meta['runs'].append(record)
     write_meta(directory, meta)
     code = 127

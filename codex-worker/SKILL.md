@@ -8,13 +8,14 @@ description: Launch, resume, and inspect headless Codex CLI workers from another
 Use `scripts/codex-worker` relative to this skill with Python 3.9+ and the Codex CLI. Choose the model and effort through the caller's routing policy; both are required on start. Launch only work already authorized for that worker. Keep briefs, messages and outputs free of secrets; `.env` files are rejected as prompt inputs.
 
 ```bash
-scripts/codex-worker start --dir /tmp/worker --worktree /path/to/checkout \
-  --model MODEL --effort EFFORT --brief /tmp/brief.md --tag initial
-scripts/codex-worker resume --dir /tmp/worker --message /tmp/followup.md --tag retry
-scripts/codex-worker status --dir /tmp/worker
+W=~/.local/share/agent-handoff/PROJECT/DATE/w1   # survives a reboot; /tmp does not
+scripts/codex-worker start --dir "$W" --worktree /path/to/checkout \
+  --model MODEL --effort EFFORT --brief "$W/brief.md" --tag initial
+scripts/codex-worker resume --dir "$W" --message "$W/followup.md" --tag retry
+scripts/codex-worker status --dir "$W"
 ```
 
-The launcher stays in the foreground and returns Codex's exit code. The caller backgrounds it when needed. Use one worker per state directory and a unique tag for each run; existing outputs are protected. Without `--brief`, start reads `DIR/brief.md`. Resume uses the start's recorded model, effort and network setting unless overridden with `--model`, `--effort` or `--network on|off`. Start defaults network access to off. Use `--sandbox read-only` for reviewers (default: `workspace-write`); resume reuses it unless overridden, workspace-write network overrides and added directories are omitted, and a read-only worker cannot write probe files.
+The launcher stays in the foreground and returns Codex's exit code. The caller backgrounds it when needed. Use one worker per state directory and a unique tag for each run; existing outputs are protected. Without `--brief`, start reads `DIR/brief.md`. Resume uses the start's recorded model, effort, network setting and `--writable` folders unless overridden with `--model`, `--effort`, `--network on|off` or `--writable` (an override replaces the recorded list). Start defaults network access to off. Use `--sandbox read-only` for reviewers (default: `workspace-write`); resume reuses it unless overridden. In read-only mode, network overrides and added directories are omitted, and the worker cannot write probe files.
 
 Configured writable roots apply unchanged through Codex; in workspace-write mode the launcher only adds `DIR` and repeatable `--writable PATH` entries with `--add-dir` (duplicates removed). These additions do not grant permission beyond the task or the caller's sandbox. The launcher supplies Go cache directories under `DIR` only when the caller has not set the corresponding environment variables.
 
