@@ -2,7 +2,7 @@
 
 Last verified: 2026-11-27 with `agy` 1.5.18, on the owner's Google subscription. This route is experimental: its mode and limits are in the [registry](../../experimental.md#registry).
 
-Treat Antigravity as a harness and the Google subscription as the entitlement. Only the Gemini trial model in the [routing matrix](../routing-matrix.md#current-defaults) is authorized on this route. The model list also shows Claude and GPT-OSS models; which entitlement pays for them is unverified, so they are not a route.
+Treat Antigravity as a harness and the Google subscription as the entitlement. Only the Gemini trial model in the [routing matrix](../routing-matrix.md#current-defaults) is authorized on this route. The model list also shows Claude and GPT-OSS models. They draw on a separate Claude-and-GPT bucket of the same Google subscription, but the owner has not authorized them, so they are not a route.
 
 ## Detection
 
@@ -24,4 +24,4 @@ Capture the `conversation_id` before you promise a follow-up. Verify that resumi
 
 ## Quota
 
-No quota measurement yet. On 2026-11-27, `fuelcheck antigravity` returned no data because the Antigravity app was not running, and `fuelcheck gemini` was refused (403). Record the pool's usage as `unknown` until a check returns a measurement. Under [capacity policy](../../capacity-and-fleet.md#pluggable-quota-observations), the owner's 2026-11-27 registration is the policy grant for explicitly bounded provisional calls on this pool: one at a time, within the [registry](../../experimental.md#registry) limits. No sustained or parallel volume until usage is measured.
+Read the pool from Orca's account surface (`result.rateLimits.antigravity` of `orca account list --json`; never print its account fields). It reports a five-hour and a weekly window for the Gemini models, and separate windows for the Claude and GPT models. `fuelcheck` returned no data for this pool on 2026-11-27. Apply the normal [capacity policy](../../capacity-and-fleet.md#pluggable-quota-observations) to the Gemini windows; a failed or stale reading is `unknown`.
