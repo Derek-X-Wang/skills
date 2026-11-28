@@ -109,3 +109,8 @@ The full narratives (2026-10-30 to 2026-11-05) are in the private log `~/.local/
 ## [SKILL.md](../SKILL.md#talk-to-the-owner)
 
 - A long command for the owner goes in a short script file → 2026-11-02: a pasted command was cut.
+
+## [orchestration/runtimes/devin.md](orchestration/runtimes/devin.md)
+
+- Pass an exact free model id, never a family alias → 2026-11-27: `--model swe` resolved to a paid SWE-1.7 model.
+- Check stderr and the export before accepting a report → 2026-11-27: a worker wrote "nothing blocked me" while stderr showed two rejected shell calls.

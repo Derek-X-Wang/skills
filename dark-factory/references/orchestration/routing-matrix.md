@@ -22,6 +22,7 @@ Model versions are named only here and in [model profiles](model-profiles.md); e
 | Scarce judgment only: reviewer or judge escalation, an owner-authorized orchestrator handoff or takeover | Claude Fable 5.2; high | Claude Code | `fable` only when it resolves to `claude-fable-5-2`; verify at dispatch | 2026-11-19 |
 | Bounded-trial candidates: neither reviewers nor proven defaults | GPT-6 Luna at explicit max; the bounded-chore model for other bounded implementation | Codex for Luna (verify any OpenCode Go offering); the bounded-chore route | `gpt-6-luna`; verify at dispatch | 2026-09-10; Luna version 2026-09-23 |
 | Gemini trial: bounded implementation, repository research, and frontend or image work; not a reviewer | Gemini 4 Neon, high; xhigh for a hard bounded slice | Antigravity CLI (`agy`), one-shot print route ([antigravity.md](runtimes/antigravity.md)); experimental, canary | The effort is part of the id: pass the live-listed id for the chosen effort (`gemini-4-neon-high`, `gemini-4-neon-xhigh` on 2026-11-27); an effort with no listed id is unavailable | 2026-11-27 |
+| Devin trial: bounded implementation and repository research; not a reviewer | SWE-2.1, high; xhigh for a hard bounded slice | Devin CLI (`devin`), one-shot print route ([devin.md](runtimes/devin.md)); experimental, canary; free models only | The effort is part of the id: pass the live-listed id for the chosen effort (`swe-2-1-high`, `swe-2-1-xhigh` on 2026-11-27), only while the list marks it Free; never a family alias | 2026-11-27 |
 | Frontend or image specialist | The Gemini trial model, only for a task within its [registry](../experimental.md#registry) limits; otherwise verify the current route and model | Verify at dispatch | Verify at dispatch | 2026-11-27 |
 | Retired: not dispatched for new work | Opus 5, GPT-5.6; never fall back to them silently | None | None | not recorded |
 | Not defaults | Kimi and DeepSeek Pro, under [model profiles](model-profiles.md#dated-preference-notes-2026-09-05) | None | None | 2026-09-05 |
@@ -40,6 +41,7 @@ Model versions are named only here and in [model profiles](model-profiles.md); e
 | Claude Code subscription | Claude Code | Anthropic Claude models | Native Claude coordination for harness-owned agents; verified host route for external sessions |
 | OpenCode Go | OpenCode | Curated multi-provider model pool centered on open-source models | OpenCode workers and reviewers; route rules in [opencode.md](runtimes/opencode.md) |
 | Google subscription (the owner's account since 2026-11-27) | Antigravity CLI (`agy`) | Gemini models; it also lists Claude and GPT-OSS models, which consume this subscription | The Gemini trial row; route rules in [antigravity.md](runtimes/antigravity.md) |
+| Devin account, free models only | Devin CLI (`devin`) | Devin's own SWE models marked Free, and many models billed per token; only the Free ones are authorized | The Devin trial row; route rules in [devin.md](runtimes/devin.md) |
 
 ## Quota-aware worker routing
 
@@ -61,7 +63,7 @@ Separate web search and source discovery from repository and supplied-material r
 
 ## Role defaults
 
-Alternatives and dispatch conditions for each role in [current defaults](#current-defaults). A family name (Sol, Opus, GLM, DeepSeek, Sonnet, Astra, Fable, Luna, Neon) means the version that table names.
+Alternatives and dispatch conditions for each role in [current defaults](#current-defaults). A family name (Sol, Opus, GLM, DeepSeek, Sonnet, Astra, Fable, Luna, Neon, SWE-2.1) means the version that table names.
 
 | Role | Practical alternative | Conditions |
 | --- | --- | --- |
@@ -80,6 +82,7 @@ Alternatives and dispatch conditions for each role in [current defaults](#curren
 | Stalled-worker takeover | Fable, only when Derek explicitly authorizes it for that takeover | [worker-takeover.md](worker-takeover.md) owns the effort choice and the no-silent-substitution rule. |
 | Bounded repo audit | No default substitute | [repo-audit.md](patterns/repo-audit.md) owns effort, report-only scope, and no fanout. |
 | Gemini trial | The ordinary bounded implementation default or the default Codex implementer | Bounded, decision-complete, readily verifiable work under the registry's canary limits. Neon starts untested and is not a reviewer. Quota rules: [antigravity.md](runtimes/antigravity.md#quota). |
+| Devin trial | The ordinary bounded implementation default or the default Codex implementer | Bounded, decision-complete, readily verifiable work under the registry's canary limits. SWE-2.1 starts untested and is not a reviewer. Cost and quota rules: [devin.md](runtimes/devin.md#quota). |
 | Frontend or image specialist | Best available proven specialist | Use only when current tools prove the required capability. |
 
 ## Review routes
