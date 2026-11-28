@@ -38,9 +38,9 @@ Policy declares a normal interactive reserve **per entitlement/pool** in the sam
 
 At admission and material capacity changes, calculate each applicable pool's usable current allowance: remaining allowance minus protected interactive reserve minus **unconsumed** in-flight commitments, floored at zero. Subtract only commitments not already reflected in that observation. Estimate candidate task costs or recent consumption in that pool's own units, with source, age, uncertainty, and baseline. Treat short/weekly/model/shared pools as simultaneous constraints on the same task, not additive capacity; never compare percentages across plans or count the same consumption twice through rate and task estimates.
 
-Use verified time until that pool's reset to judge the pace. Usable allowance divided by time remaining is a rough planning comparison, not a spending target or promised throughput. Compare it with empirical recent consumption and reasonable bounded task estimates. With ample usable allowance, a nearer reset and useful independent backlog can justify more admissions or concurrency up to configured machine, route, review, project, and run-window limits. With the same allowance but a distant reset, or a recent pace that would exhaust it before reset, reduce or pause new admissions, serialize more work, or select another eligible entitlement. The most restrictive applicable pool/gate wins. Keep protected reserve even just before reset; only an explicit scoped sprint releases it.
+Use verified time until that pool's reset to judge the pace; a [planned redemption](#banked-reset-credits) can move that horizon earlier. Usable allowance divided by time remaining is a rough planning comparison, not a spending target or promised throughput. Compare it with empirical recent consumption and reasonable bounded task estimates. With ample usable allowance, a nearer reset and useful independent backlog can justify more admissions or concurrency up to configured machine, route, review, project, and run-window limits. With the same allowance but a distant reset, or a recent pace that would exhaust it before reset, reduce or pause new admissions, serialize more work, or select another eligible entitlement. The most restrictive applicable pool/gate wins. Keep protected reserve even just before reset; only an explicit scoped sprint releases it.
 
-Unknown/stale reset time, consumption, or task costs establish no sustainable parallel pace: use only policy-authorized bounded provisional work, or park/select a verified alternative. Do not project unredeemed credits/future allowances, invent task costs from model rankings, weaken checks/review, or create work to consume capacity. Slow **new** admissions; useful in-progress writers retain their budgets and safe checkpoint rules rather than being killed to meet a forecast.
+Unknown/stale reset time, consumption, or task costs establish no sustainable parallel pace: use only policy-authorized bounded provisional work, or park/select a verified alternative. Do not project future allowances beyond what [banked reset credits](#banked-reset-credits) permits, invent task costs from model rankings, weaken checks/review, or create work to consume capacity. Slow **new** admissions; useful in-progress writers retain their budgets and safe checkpoint rules rather than being killed to meet a forecast.
 
 Record the selected admission/concurrency decision, reason, per-pool usable allowance and time-to-reset evidence, cost/rate assumptions, binding limits, and next reevaluation condition in private state. Reevaluate after meaningful consumption, task completion/cost change, quota/reset/readiness changes, sprint expiry, and every manual resume; a saved fast mode is not permission to continue it. These are manager decisions under existing authority, not a new timer, forecast engine, or scheduler.
 
@@ -59,5 +59,21 @@ Every owner-given sprint is recorded once, in `~/.local/share/dark-factory/sprin
 - **Report** each use: name the sprint `id` in your next owner report, so the owner sees every session that relied on it.
 
 The record is local to one machine. Expired entries stay as history; a later sprint is a new entry with its own authority.
+
+### Banked reset credits
+
+A banked reset credit is a reset the owner can redeem later. Redemption stays the owner's action (below). Plan with each credit by what its redemption does:
+
+| Kind | Redemption effect | Example (2026-11-27) |
+| --- | --- | --- |
+| Window restart | Usage goes to zero, and a new full window starts at redemption; the pool's next reset moves to redemption plus the window length | Codex weekly |
+| Usage refill | Usage goes to zero; the window's start and end stay | Claude weekly reset |
+| Model refill | One model's allowance refills, and what that model used on the shared weekly pool comes back; the rest of the week stays | Claude Fable reset |
+
+Inventory: read credits from the pool's quota adapter when it reports them (Orca reports Codex credits). For a pool whose adapter does not, use the owner-supplied record in `~/.local/share/dark-factory/resets.json`: each credit with its pool, kind, expiry with timezone, source, and `observed_at`. Mark a credit consumed when the owner reports a redemption, and refresh the pool's observation.
+
+Pacing: a credit is use-it-or-lose-it when it expires before its pool's next natural reset. Assume the owner redeems such a credit before it expires. Pace that pool as if its window ends at the credit's expiry, so usage before redemption is spent rather than saved. Keep the protected reserve until the redemption is confirmed: an expected redemption is not available quota. For a window restart, a later redemption recovers more usage, and the new window ends a full window after it. For a usage refill, redemption recovers the most when usage is high and the window still has long to run; near the window's end it recovers little.
+
+Report: in each owner report, list every credit that expires before its pool's next natural reset, with the recommended redemption time and the usage it would recover.
 
 Reset-credit redemption requires owner direction or an individually preauthorized redemption specifying entitlement, credit/action, conditions, maximum count (one), expiry, and authority reference. An automated redemption also requires a supported authorized adapter and verified result; absent one, report that the owner must redeem it. Do not treat banked credits, expected resets, or preauthorization as already available quota. Refresh observations after a confirmed redemption. A manager restart does not renew a consumed authorization or override a hard STOP.
