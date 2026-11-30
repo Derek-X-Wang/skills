@@ -98,7 +98,7 @@ Include:
 - A first line that loads worker mode: `/dark-factory worker` (or the path to [worker.md](worker.md) when the harness cannot invoke skills).
 - Outcome and invariant.
 - Scope and no-touch areas.
-- Accepted product and architecture decisions.
+- Accepted product and architecture decisions. Tie each constraint to the owner's words or an existing rule; label any other constraint as the orchestrator's assumption, so the worker can question it instead of being blocked by it.
 - Acceptance criteria and verification requirements.
 - Assigned worktree and file ownership: one primary checkout per ticket; a helper keeps its own isolation.
 - Message layer: primary channel, fallback channel, checkpoint file path, and shadow channel when used ([message layer](orchestration/message-layer.md)); the task ID and dispatch ID for message IDs; for Seshloom, the invitation file path, the worker's name, and the manager's name.
@@ -106,7 +106,7 @@ Include:
 - Cleanup inventory: exact task-owned session, process, worktree, and resource identifiers; which pre-existed versus which the task created; retention or transfer conditions; and the cleanup owner ([cleanup](orchestration/cleanup.md)).
 - External-write authority, including commit, push, PR, merge, or settings changes.
 - Task budget, checkpoint expectations, and stop conditions.
-- Required return format and identifiers.
+- Required return format and identifiers. A follow-up to a finished worker also names the observable result that proves the new work ran (for example, a new head SHA different from the last one reported), so a repeated earlier report is caught at once.
 - Prior external actions, current observed state, replay constraints, disclosure constraints, and attempted executors when the work follows a [computer-use routing](computer-use.md) escalation.
 
 Send the contract and evidence needed to act. Do not send the coordinator's full chat history. Before you dispatch, apply the [worker checks](#worker-checks) that concern the brief.
