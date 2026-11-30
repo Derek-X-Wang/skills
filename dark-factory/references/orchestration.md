@@ -109,7 +109,7 @@ Include:
 - Required return format and identifiers. A follow-up to a finished worker also names the observable result that proves the new work ran (for example, a new head SHA different from the last one reported), so a repeated earlier report is caught at once.
 - Prior external actions, current observed state, replay constraints, disclosure constraints, and attempted executors when the work follows a [computer-use routing](computer-use.md) escalation.
 
-Send the contract and evidence needed to act. Do not send the coordinator's full chat history. Before you dispatch, apply the [worker checks](#worker-checks) that concern the brief.
+Send the contract and evidence needed to act. Do not send the coordinator's full chat history. Pass a brief or message body from a file (`--body "$(cat file)"`) or inside single quotes; in a double-quoted inline body the shell runs backticks and `$(...)`, so words go missing. Before you dispatch, apply the [worker checks](#worker-checks) that concern the brief.
 
 A Codex worker that you launch with your own `writable_roots` gets that list in place of the configured one. When you pass the list to add a folder, include every folder from `~/.codex/config.toml`'s list as well, so that tools needing them keep working. An explicit narrower limit from the owner or the dispatch wins: state which configured folders the worker will lack, and verify the effective access before launch.
 
