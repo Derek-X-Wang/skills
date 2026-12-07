@@ -15,7 +15,7 @@ Deliver useful, verified work within approved scope. Unused quota is acceptable.
 |---|---|---|---|
 | 1 | Factory manager | The owner runs two or more projects at once and appoints one | The owner's intent across projects, reports to the owner, priority and capacity across projects |
 | 2 | Project manager (project execution owner) | Every project; one per project | Its project's queue, workers, integration gate, and records. With no factory manager, it also does tier 1's owner-facing job |
-| 3 | Worker / reviewer | Dispatched per task | One bounded task; reports only to its project manager |
+| 3 | Worker / reviewer | Dispatched per task | One bounded task; reports only to its project manager. Starts no workers; may use its harness's built-in subagents ([worker mode](references/worker.md#work)) |
 
 Messages go one step at a time: owner ↔ (factory manager) ↔ project manager ↔ worker. Preserve the session's existing role. The skill name, a shared machine, or shared quota never appoints a factory manager; only an explicit owner assignment that you can trace to the owner (the owner's own message, or a record the owner approved) does. A standalone task has one task orchestrator.
 

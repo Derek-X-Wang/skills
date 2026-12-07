@@ -9,7 +9,7 @@ Release each item as soon as it is no longer needed, but do not interrupt useful
 Order dependent teardown safely and verify each result with fresh exact-target evidence:
 
 1. Checkpoint and preserve as appropriate.
-2. Stop task-owned mutating workers, children, and queued work, then verify no active consumer or writer remains.
+2. Stop task-owned mutating workers, children, and queued work, then verify no active consumer or writer remains. Leave a [blocked worker](../orchestration.md#blocked-workers) running until the owner has unblocked it.
 3. Stop or dispose the finished worker instance via its current owning harness or control plane. This releases execution and disposable task-owned terminals or sessions only — never a whole Codex, Claude Code, or OpenCode host, the orchestrator, unrelated sessions, or persistent history or credentials. A delivered interrupt, closed pane, or successful request does not prove the process exited or child resources are gone; if the route exposes no close or dispose and release cannot be proven, take the verified supported action and report the exact remaining limit. Never claim full teardown or guess a command.
 4. Release exclusively task-owned, unused resources, for example dev servers, watchers, test processes, containers, temporary files, and task-specific ports.
 5. Remove temporary worktrees through their owner tool: Orca for Orca-managed state, Git for plain Git worktrees. Remove a ticket's checkout right after its PR merged, after a check for local changes and unpushed commits, within the retention and authority rules here.

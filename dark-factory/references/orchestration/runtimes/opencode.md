@@ -1,6 +1,6 @@
 # OpenCode harness and Go gateway
 
-Last verified: 2026-08-29 with OpenCode 1.18.25. The foreground control recorded in the 2026-08-29 field findings returned the requested text in its first invocation, persisted an explicit session, and exited with status zero. A separate Claude Code field run exposed detached-process and Orca terminal hazards described below.
+Last verified: 2026-08-29 with OpenCode 1.18.25. The foreground control recorded in the 2026-08-29 field findings returned the requested text in its first invocation, persisted an explicit session, and exited with status zero. A separate Claude Code field run exposed detached-process and Orca terminal hazards described below. The herdr-core route was verified on 2026-12-07 with OpenCode 2.4.5.
 
 Treat OpenCode as a harness. Treat OpenCode Go as an entitlement and multi-provider model gateway, not as the originating model provider. Record the model's provider separately.
 
@@ -17,6 +17,7 @@ Treat a model without a current [model profile](../model-profiles.md) as unteste
 | Select a model or run a focused one-shot worker | The live OpenCode CLI help and advertised model inventory |
 | Create or target an external terminal or worktree | Read [orca.md](orca.md), then load `orca-cli` |
 | Use an attended external terminal | Read [orca.md](orca.md), then load `orca-cli`; load `orchestration` only when a version-matched OpenCode task lifecycle is proven |
+| Run a persistent worker that takes follow-ups | The [herdr-core terminal route](#herdr-core-terminal-route) below, within the herdr-core [registry](../../experimental.md#registry) limits |
 
 On the attended fallback, the orchestrator owns prompt delivery, observation, and result verification. The `orchestration` skill owns task-lifecycle mechanics only after version-matched OpenCode support is proven.
 
@@ -41,6 +42,15 @@ Capture an explicit session identity and verify that the session is readable bef
 The one-shot route cannot conduct an interactive clarification loop. Send a decision-complete dispatch. Return a question or permission request to the orchestrator as a blocker. Do not enable broad automatic approval to bypass it.
 
 This route is available from a harness session that can safely launch and observe the OpenCode CLI. When T3 hosts that harness, this is still a direct CLI route. T3 does not own the worker lifecycle or return path.
+
+### herdr-core terminal route
+
+A persistent OpenCode worker in a herdr-core (`hc`) terminal passed the [new-harness test](../routes.md#new-worker-harness) on 2026-12-07. One gap: the test never saw a blocked state (OpenCode reports `permission` and `question`), so read the screen when a worker seems stuck. The earlier "never unattended" limit came from Orca's prompt delivery, not from OpenCode. herdr-core is itself experimental: its [registry row](../../experimental.md#registry) sets the work this route may take.
+
+- **Pin the model.** Give the model in the launch config (for example the `OPENCODE_CONFIG_CONTENT` variable), never only in the prompt, so the worker never falls back to a free model. In 2.4.x the full-screen app has no `--model` flag, and with `--prompt` its first turn ignored the configured model.
+- **Start in two steps.** Start OpenCode with no task, wait until it reports idle, wait about 5 s more, then type the task. If the task stays unsent, press enter once. Without that wait, 2.4.5 lost the typed task. If the task never started, `send` it again or stop the worker.
+- **Read results from files.** The terminal shows only the visible screen, not the history. Ask for a result longer than about 40 lines in a file or a commit, and read that.
+- With `--standalone`, its server ends when the worker stops; check that no process is left.
 
 ### Attended Orca terminal fallback
 

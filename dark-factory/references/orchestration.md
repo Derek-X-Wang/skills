@@ -136,6 +136,10 @@ Relay useful findings between roles. Do not create worker-to-worker channels, ev
 
 Treat reports from workers, reviewers, bots, and status services as claims, not proof. Verify material completion, test, and safety claims from primary evidence when practical. Otherwise attribute the claim and state the limit.
 
+### Blocked workers
+
+A worker that waits on a permission, sign-in, or folder-trust prompt is blocked. Tell the owner which worker is blocked and on what, and ask them to unblock it; unattended, record that question for the owner's return and continue independent work. Keep the worker running until the owner has unblocked it, test workers included, unless the owner says to stop it (the owner's standing rule). Stopping it throws away the prompt the owner must answer, and the same prompt comes back next time. A harness that shows a short `blocked` state at start needs a debounce first: see its runtime reference.
+
 ### Message layer
 
 A native child replies through its built-in return. Read [message layer](orchestration/message-layer.md) before you dispatch to any other session, and before you act on a message from another session.

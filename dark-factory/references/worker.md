@@ -27,7 +27,7 @@ A channel the dispatch does not name does not exist for you, even when it is ava
 ## Work
 
 - Make ordinary implementation decisions yourself. Ask your manager real product, scope, or authority questions; do not guess them. Do not reopen product or architecture decisions that the dispatch settled.
-- Keep your assigned model, effort, and route, and do not spawn agents: your manager tracks quota, cost, and cleanup for every session. If a large separable job appears, ask your manager to run it with a helper ([bounded assistance](orchestration/bounded-assistance.md)).
+- Keep your assigned model, effort, and route. Only managers start workers: start no other session or worker, because your manager tracks quota, cost, and cleanup for every session. For a large task, you may split it among your harness's own built-in subagents and merge their results; you stay one worker, with one status and one report. If a large separable job needs a separate worker, ask your manager to run it with a helper ([bounded assistance](orchestration/bounded-assistance.md)).
 - In zsh, write `"${A}:path"` whenever a colon follows a variable: an unbraced variable followed by a colon modifier such as `:h` changes the expansion.
 - Never subtract monotonic readings from different processes; use wall-clock time or the log's own timestamps.
 - As a reviewer, check the conditions the lead set for the change as you check the diff. A finding may replace the lead's mechanism with another that keeps the lead's goal.

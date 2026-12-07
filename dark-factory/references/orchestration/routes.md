@@ -42,7 +42,11 @@ Read the references needed for the current environment and candidate routes befo
 - [Claude Code](runtimes/claude-code.md)
 - [Codex](runtimes/codex-app.md)
 - [OpenCode](runtimes/opencode.md)
-- [Antigravity CLI](runtimes/antigravity.md) (experimental)
+- [Antigravity CLI](runtimes/antigravity.md)
 - [Devin CLI](runtimes/devin.md) (experimental)
 
 An observation in these references holds for the tool version it names. When the installed version differs, verify that behaviour again before you rely on it.
+
+## New worker harness
+
+Before a new worker harness does real work, test it on every feature the existing harnesses support: launch, status (working, waiting, blocked), follow-up, handoff, context transfer from another worker, stop with no process left, update, and its quota pool. Record each gap and how you handle it in the harness's runtime reference. It becomes a route only when each feature passes or has recorded handling (the owner's standing rule).
