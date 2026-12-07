@@ -105,7 +105,7 @@ Include:
 - Assigned harness, model, effort, route, and return path; origin runtime identity from the orchestrator's verified session evidence (host, harness, model, session, machine, checkout). Tell the worker to check its checkout, task tools, and access and report observed mismatches, without repeating host, model, effort, or quota investigation. UI targets and adapter readiness must be verified in the executing session.
 - Cleanup inventory: exact task-owned session, process, worktree, and resource identifiers; which pre-existed versus which the task created; retention or transfer conditions; and the cleanup owner ([cleanup](orchestration/cleanup.md)).
 - External-write authority, including commit, push, PR, merge, or settings changes.
-- Task budget, checkpoint expectations, and stop conditions.
+- Task budget, checkpoint expectations, and stop conditions. Name the only reasons to stop (for example a design conflict, a protected-test conflict, or a product decision). When the change grows too big, the worker finishes a coherent, wired part with tests and reports what remains, instead of stopping early.
 - Required return format and identifiers. A follow-up to a finished worker also names the observable result that proves the new work ran (for example, a new head SHA different from the last one reported), so a repeated earlier report is caught at once.
 - Prior external actions, current observed state, replay constraints, disclosure constraints, and attempted executors when the work follows a [computer-use routing](computer-use.md) escalation.
 

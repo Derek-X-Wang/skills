@@ -28,6 +28,7 @@ External fixes, filings, reruns and merges in this section require the relevant 
 
 - Read the log of **every** main failure, even when a rerun passes. "Flake" is a conclusion, not a starting point: in one run, 5 single failures held 2 product bugs.
 - Classify: code, flaky test, or infrastructure (network, runner disk, registry, an upstream job whose failure skipped the slow lane).
+- **Did my change cause it?** Compare old and new code under the same conditions: interleave the runs, or run both under the same injected pressure. Runs taken one after the other on a shared machine mislead: one sample read 6/10 failures on the change against 0/10 on main, and under matched conditions both were equal.
 - **Main red from code:** open a revert PR. Never force-push.
 - **Main red from a flake or infrastructure:** rerun the failed jobs once and hold the queue. While it runs, draft the issue and the revert plan, so a second failure is handled in minutes. A second failure parks the queue.
 - **External outage** (a package mirror, registry or proxy down for hours): after the queue parks, reopen only when a probe of the exact resource the consumer needs (package, version, arch) succeeds through the consumer's own network, preferably from CI itself. A probe of an index file, or from another machine, proves nothing. A good probe earns one rerun of the failed jobs, not a claim of recovery; allow at most 3 such reruns, at least 1 hour apart, then wait for the owner.
