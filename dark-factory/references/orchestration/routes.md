@@ -39,6 +39,7 @@ Read the references needed for the current environment and candidate routes befo
 
 - [T3 Code](runtimes/t3-code.md)
 - [Orca](runtimes/orca.md)
+- [herdr-core](runtimes/herdr-core.md)
 - [Claude Code](runtimes/claude-code.md)
 - [Codex](runtimes/codex-app.md)
 - [OpenCode](runtimes/opencode.md)

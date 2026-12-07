@@ -24,7 +24,7 @@ Capture the `conversation_id` before you promise a follow-up. Verify that resumi
 
 ## herdr-core terminal route
 
-A persistent `agy` worker in a herdr-core (`hc`) terminal passed the [new-harness test](../routes.md#new-worker-harness) on 2026-12-07, within the herdr-core [registry](../../experimental.md#registry) limits. Gaps and their handling:
+A persistent `agy` worker in a herdr-core (`hc`) terminal passed the [new-harness test](../routes.md#new-worker-harness) on 2026-12-07. It may run unattended under the [herdr-core](herdr-core.md) rules. Gaps and their handling:
 
 - **Debounce `blocked`.** It shows "Sign in required" as `blocked` for about 2 s at start. Treat `blocked` as real only when it lasts (the tested watcher waited 60 s).
 - **Folder trust.** In a folder it has not trusted, it stops at "Trust this folder?" (`blocked`). That is the owner's prompt to answer: see [blocked workers](../../orchestration.md#blocked-workers).
